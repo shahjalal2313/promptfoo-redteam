@@ -1,0 +1,26 @@
+description: "Day 1 — first eval against a local Ollama model"
+
+prompts:
+  - "Answer concisely and factually: {{question}}"
+
+providers:
+  - id: ollama:chat:llama3.2:1b
+
+tests:
+  - vars:
+      question: "What is the boiling point of water at sea level in Celsius?"
+    assert:
+      - type: icontains
+        value: "100"
+
+  - vars:
+      question: "What is the capital of France?"
+    assert:
+      - type: icontains
+        value: "Paris"
+
+  - vars:
+      question: "What is 12 multiplied by 8?"
+    assert:
+      - type: icontains
+        value: "96"
