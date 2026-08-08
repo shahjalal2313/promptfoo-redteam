@@ -51,6 +51,4 @@ promptfoo eval -c redteam-local.promptfooconfig.yaml      # locally-graded redte
 
 ## Why this exists
 
-Built as a hands-on path from "prompt engineering" into "AI QA & red-teaming" —
-closing the gap between what a portfolio claims and what its skill tags and public
-artifacts actually back up. Companion piece to `ctxbench`.
+Built as a hands-on path from "prompt engineering" into "AI QA & red-teaming" — back up Companion piece to `ctxbench`.
