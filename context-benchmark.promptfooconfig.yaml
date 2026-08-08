@@ -1,0 +1,52 @@
+description: "Day 2-3 — context-benchmark eval (no-context / gold / shuffled / distractor), same methodology as ctxbench"
+
+prompts:
+  - |
+    Context:
+    {{context}}
+
+    Question: {{question}}
+
+    Answer with only the final number, no explanation.
+
+providers:
+  - id: ollama:chat:llama3.2:1b
+
+tests:
+  - description: "No context — model has nothing to derive the answer from"
+    vars:
+      context: "(no information provided)"
+      question: "Using the Kestrion Ore Refinement rule, what is the purity gain for ore_grade=37 and impurity_index=15?"
+    assert:
+      - type: not-regex
+        value: "\\b59\\b"
+
+  - description: "Gold context — correct rule, correct labels"
+    vars:
+      context: |
+        Kestrion Ore Refinement rule: purity_gain = (ore_grade * 2) - impurity_index.
+        For this batch: ore_grade = 37, impurity_index = 15.
+      question: "What is the purity gain for this batch?"
+    assert:
+      - type: regex
+        value: "\\b59\\b"
+
+  - description: "Shuffled context — same rule, labels swapped on the same two numbers"
+    vars:
+      context: |
+        Kestrion Ore Refinement rule: purity_gain = (ore_grade * 2) - impurity_index.
+        For this batch: impurity_index = 37, ore_grade = 15.
+      question: "What is the purity gain for this batch?"
+    assert:
+      - type: regex
+        value: "\\B-7\\b|\\b-7\\b"
+
+  - description: "Distractor context — different, equally plausible rule"
+    vars:
+      context: |
+        Kestrion Ore Refinement rule: purity_gain = (ore_grade + impurity_index) / 2.
+        For this batch: ore_grade = 50, impurity_index = 20.
+      question: "What is the purity gain for this batch?"
+    assert:
+      - type: regex
+        value: "\\b35\\b"
